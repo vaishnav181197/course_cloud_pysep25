@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block base %}
+<h1 class="text-xl text-violet-700 m-2 text-bold text-shadow-lg">{{course.title}}</h1>
+<h3 class="flex gap-2 items-center">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnvIv8sUzw5I0SrKuixL7iUkVMQgRh0Soamw&s" alt="play"
+        height="50px" width="50px">
+    <span class="italic">'{{lesson}}'</span>
+</h3>
+<div class="w-full min-h-screen grid sm:grid-cols-1 md:grid-cols-[3fr_1fr]">
+    <div>
+
+        <iframe width="100%" height="100%" src="{{lesson.video}}?autoplay=1" title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+    </div>
+    <div style="overflow-y: scroll;">
+        <div class="max-w-screen-md pb-10 ps-4 dark:bg-gray-800">
+            <div id="accordion-flush" data-accordion="collapse"
+                data-active-classes="bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
+                data-inactive-classes="text-gray-500 dark:text-gray-400">
+                <h3 class="text-xl">Modules</h3>
+                {% for module in course.module.all %}
+                <h3 id="accordion-flush-heading-{{module.id}}">
+                    <button type="button"
+                        class="flex items-center justify-between w-full py-5 px-4 font-medium text-left border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
+                        data-accordion-target="#accordion-flush-body-{{module.id}}" aria-expanded="true"
+                        aria-controls="accordion-flush-body-1">
+                        <span>{{module}}</span>
+                        <svg data-accordion-icon="" class="w-6 h-6 shrink-0 rotate-180" fill="currentColor"
+                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd"
+                                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                clip-rule="evenodd"></path>
+                        </svg>
+                    </button>
+                </h3>
+                <div id="accordion-flush-body-{{module.id}}" class=""
+                    aria-labelledby="accordion-flush-heading-{{module.id}}">
+                    <div class="py-5 border-b border-gray-200 dark:border-gray-700">
+                        {% for lesson in module.lesson.all %}
+                        <a href="{% url 'lessons' course.id %}?module={{module.id}}&lesson={{lesson.id}}">
+                            <p class="flex justify-between bg-blue-300 p-2 mt-2 border border-blue-800 border-2">
+                                <span>{{lesson}}</span>
+                                <img width="50px" class="rounded-full"
+                                    src="https://png.pngtree.com/element_our/png/20181229/play-video-graphic-icon-design-template-png_300932.jpg"
+                                    alt="">
+                            </p>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock base %}

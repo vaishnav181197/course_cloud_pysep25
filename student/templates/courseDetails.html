@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block base %}
+<h1 class="my-3 ms-3 text-3xl font-semibold">{{course.title}}</h1>
+{% if messages %}
+{% for i in messages %}
+    <div class="w-full p-4 bg-blue-200 text-blue-600">
+        {{i}}
+    </div>
+{% endfor %}
+{% endif %}
+<div class="grid grid-cols-2 gap-3 mb-1 min-h-[60vh] ">
+    <div class="h-full">
+        <iframe height="100%" width="100%" src="{{course.thumbnail}}" title="YouTube video player" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><br>
+
+    </div>
+    <div class="h-full">
+        <h2 class="text-2xl">{{course.title}}</h2>
+        <p class="text-right font-bold">{{course.owner}}</p>
+        {% for i in course.category_object.all %}
+        <span class="font-semibold my-2">{{i}} | </span>
+        {% endfor %}
+        {% if course.is_free %}
+        <h6 class="text-semibold text-green-500">FREE</h6>
+        {% else %}
+        <h6 class="text-semibold text-green-500">RS . {{course.price}}</h6>
+        {% endif %}
+        <p class="text-justify">
+            {{course.description}}
+        </p>
+        <p>Created At : <span class="font-semibold">{{course.created_at}}</span></p>
+        <p>Last Updation : <span class="font-semibold">{{course.updated_at}}</span></p>
+        <div class="mt-2 border border-3 border-gray-100 p-2">
+            <a href="{% url 'addtocart' course.id %}" class="p-3 block text-center border border-1 bg-green-500 hover:bg-green-700">
+                <i class="fa-solid fa-cart-plus text-blue-800"></i>
+                Add to Cart
+            </a>
+            <button class="text-center bg-blue-400 p-3 border border-1 w-full mt-3 hover:bg-blue-600">
+                <i class="fa-solid fa-heart-circle-plus text-red-600"></i>
+                Add to
+                Wishlist</button>
+        </div>
+    </div>
+</div>
+<div class="grid grid-cols-2">
+    <div class="w-full">
+        <div class="max-w-screen-md pb-10 ps-4 dark:bg-gray-800">
+            <div id="accordion-flush" data-accordion="collapse"
+                data-active-classes="bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
+                data-inactive-classes="text-gray-500 dark:text-gray-400">
+                <h3 class="text-xl">Modules</h3>
+                {% for module in course.module.all %}
+                <h3 id="accordion-flush-heading-{{module.id}}">
+                    <button type="button"
+                        class="flex items-center justify-between w-full py-5 px-4 font-medium text-left border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
+                        data-accordion-target="#accordion-flush-body-{{module.id}}" aria-expanded="true"
+                        aria-controls="accordion-flush-body-1">
+                        <span>{{module}}</span>
+                        <svg data-accordion-icon="" class="w-6 h-6 shrink-0 rotate-180" fill="currentColor"
+                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd"
+                                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                clip-rule="evenodd"></path>
+                        </svg>
+                    </button>
+                </h3>
+                <div id="accordion-flush-body-{{module.id}}" class=""
+                    aria-labelledby="accordion-flush-heading-{{module.id}}">
+                    <div class="py-5 border-b border-gray-200 dark:border-gray-700">
+                        {% for lesson in module.lesson.all %}
+                        <p>{{lesson}}</p>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <script src="https://unpkg.com/flowbite@1.4.1/dist/flowbite.js"></script>
+    </div>
+    <div class="w-full h-full">
+
+    </div>
+</div>
+
+
+{% endblock base %}
