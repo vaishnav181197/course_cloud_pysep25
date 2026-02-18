@@ -11,5 +11,6 @@ urlpatterns=[
     path('order',PlaceOrderView.as_view(),name="order"),
     path('my-courses',MyCoursesView.as_view(),name="mycourses"),
     path('lessons/<int:pk>',ViewLessonView.as_view(),name="lessons"),
-    path('pay-verify',PaymentVerify.as_view(),name="verifypay")
+    path('pay-verify',PaymentVerify.as_view(),name="verifypay"),
+    path('logout',SignOutView.as_view(),name="signout")
 ]
